@@ -44,15 +44,19 @@ Ziggy lets us swap models and devices independently. I tested local GPU inferenc
 - **“Ziggy, go to sleep.”** Reachy rests its head. Ordinary conversation and video monitoring, including fall detection, pause. Reminders continue, and the microphone listens locally for wake or help requests. **“Ziggy, wake up”** raises the head and resumes the conversation.
 - **Disconnect completely.** The dashboard’s **Put Reachy to sleep** disconnects the camera and microphone. Use **Wake Reachy** on the dashboard to reconnect. Voice wake is unavailable while disconnected.
 
-## Reviewing Native Ziggy V3
+## Explore Ziggy V3
 
-This private snapshot contains the **V3.0.0** application, tests and updated architecture. Start with [the V3 guide][setup] or [browse the source][v3]. The application and its integration tests match the locked home release. The development history, earlier branches and private settings stay separate.
+This public repository contains the **V3.0.0** source code, tests and functional architecture. You can [browse the code][v3] or [read the V3 test notes][setup] without signing in or requesting access. The repository excludes private settings, recordings and development history.
 
-For a read-only review, you can browse all the files on GitHub without starting a camera, microphone or robot. The setup notes below describe the home installation. A fresh checkout requires a separate local environment, models and hardware.
+To follow one feature through the code, start with [how Ziggy picks a sharp photo of a letter][camera], then see [how it summarizes the page and handles follow-up questions][reader].
+
+## Running the home setup
+
+The instructions below describe the configured Mac Studio. Running Ziggy on a new computer requires a local environment, model weights and compatible hardware.
 
 On the configured Mac, the dedicated Ziggy account starts the companion and opens the [local dashboard](http://127.0.0.1:8770/record-room) at login. Keep Reachy powered and connected by Ethernet. Only one session can control the robot at a time. For a manual session, sign out of the dedicated account and close the phone conversation app before using [Start V3][start] and [Stop V3][stop] from a prepared V3 checkout.
 
-See the [startup, testing and rollback notes][setup] for prerequisites and limitations. In particular, the downward motion safeguard cannot prevent every contact. The checkout excludes model weights, local Python environments, private recordings and runtime logs. The launchers require a prepared Mac.
+See the [startup, testing and rollback notes][setup] for prerequisites and limitations. In particular, the downward motion safeguard cannot prevent every contact.
 
 ## Project history
 

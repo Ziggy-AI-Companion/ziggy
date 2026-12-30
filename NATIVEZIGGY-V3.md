@@ -1,6 +1,6 @@
 # Native Ziggy V3
 
-**Standard release** · `nativeziggy-v3.0.0` in this private review copy. The original installation uses the development branch `nativeziggy-v3`.
+**Standard release** · [Native Ziggy V3.0.0](https://github.com/Ziggy-AI-Companion/ziggy/releases/tag/nativeziggy-v3.0.0). This guide describes the home installation used for testing.
 
 ## Automatic startup
 
