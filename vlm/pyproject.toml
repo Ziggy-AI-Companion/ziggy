@@ -1,0 +1,15 @@
+[project]
+name = "vlm-lab"
+version = "0.1.0"
+description = "Local Desk Pro and MLX video experiment"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pillow>=11,<13", "psutil>=7,<9", "requests>=2.32,<3"]
+
+[project.optional-dependencies]
+native = ["onnxruntime>=1.19,<2", "mlx-audio==0.6.1"]
+inference = ["mlx-vlm==0.7.9", "mlx-whisper==0.4.3", "socksio>=1,<2"]
+test = ["pytest>=8,<10", "httpx>=0.28,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

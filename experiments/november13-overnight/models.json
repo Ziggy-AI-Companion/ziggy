@@ -1,0 +1,8 @@
+{
+  "gemma26": {"repo":"mlx-community/gemma-4-26b-a4b-it-4bit","revision":"0d77464eeb233a2da68ebf9d7dc4edaac7db956d"},
+  "gptoss": {"repo":"mlx-community/gpt-oss-20b-MXFP4-Q4","revision":"f356f2747216d7e98fee755df25987459fc19089"},
+  "gemma12": {"repo":"mlx-community/gemma-4-12B-it-4bit","revision":"73bcf09092aa277861d5a191b989b666f7f32e8f"},
+  "gemma31": {"repo":"mlx-community/gemma-4-31b-it-4bit","revision":"696d436c404745a59f30e4939a658162b0a9e57f"},
+  "omni": {"repo":"mlx-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-4bit","revision":"736a5aca22c2183bfb04534739fc8a6cd8422810"},
+  "muse": {"repo":"mlx-community/Muse-Glimmer-30B-4bit","revision":"3e7677d7a40d348a3daba263a2b1c0aa41910710"}
+}

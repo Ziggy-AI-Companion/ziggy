@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziggy and Reachy Mini · 10 checks for home</title>
+<style>
+:root{--ink:#193431;--pine:#0b604e;--light:#eef5f0;--muted:#3e5853;--rule:#cfddd6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:1.04rem/1.54 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:2.5rem 1.3rem 4rem}
+header{border-top:5px solid var(--pine);padding-top:1.5rem}
+.kicker{font-weight:700;color:var(--pine);letter-spacing:.11em;font-size:.81rem}
+h1{letter-spacing:-.04em;font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12;margin:.55rem 0 1rem}
+h2{font-size:1.38rem;line-height:1.25;margin:.45rem 0 .65rem}
+p{margin:.55rem 0} a{color:var(--pine);font-weight:600;text-underline-offset:.17em}
+button,select{font:inherit;color:var(--pine);border:1px solid #679087;border-radius:.46rem;background:#fff;padding:.55rem .8rem;cursor:pointer}
+aside,.step,details{border:1px solid var(--rule);background:#fff;border-radius:.95rem;margin:1rem 0;padding:1.2rem}
+aside{background:var(--light);border-color:#b7d3c5}
+summary{cursor:pointer;font-weight:650;font-size:1.1rem}
+li{margin:.69rem 0} ol,ul{padding-left:1.3rem}
+nav,.status,.actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+nav{font-size:.97rem;margin-top:1.3rem}
+.status{padding:.94rem 0 1rem;border-bottom:1px solid var(--rule)}
+progress{width:12rem;max-width:100%;height:.8rem;accent-color:var(--pine)}
+.step{break-inside:avoid}
+code{overflow-wrap:anywhere}
+.step h2{display:flex;align-items:center;gap:.7rem;margin:.12rem 0 .65rem;font-size:1.16rem}
+.step h2 span{font-size:.9rem;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--light);color:var(--pine);width:2rem;height:2rem;font-weight:700}
+.step p strong{color:var(--pine)}.step[data-result="pass"]{border-color:#379173}.step[data-result="retry"]{border-color:#af5a27}
+.step[data-result="retry"] h2 span{background:#ffeddb;color:#8a3a0b}
+.actions{border-top:1px solid #e5eee7;margin-top:1rem;padding-top:.8rem;font-size:.95rem;color:var(--muted)}
+.foot{color:var(--muted);font-size:.93rem}
+:focus-visible{outline:3px solid #a8531c;outline-offset:3px}
+#notice{background:white;color:#17252a;max-width:35rem;border:1px solid var(--rule);border-radius:.55rem;padding:2rem;font:1.35rem/1.45 Georgia,serif}
+#notice::backdrop{background:#152c2eb0}
+#notice h2{font-size:1.76rem}
+@media(max-width:500px){main{padding:1.2rem .85rem 3rem}.step,details,aside{padding:1rem}.actions select{width:100%}}
+@media print{body{font:10pt/1.3 sans-serif;background:#fff}main{padding:0}header{padding-top:.5rem}h1{font-size:1.6rem}button,nav,.status,details:not([open]){display:none}.step,details,aside{border-radius:0;padding:.6rem;margin:.45rem 0}.step h2{font-size:11pt}.step h2 span{height:1.2rem;width:1.2rem}.actions{padding-top:.25rem;margin-top:.4rem}.actions select{appearance:none;border:0;padding:0}.step{break-inside:avoid}a{text-decoration:none}}
+</style><script src="checklist.js" defer></script></head>
+<body><main>
+<header>
+<div class="kicker">ZIGGY &nbsp; / &nbsp; PRIVATE HOME EDITION</div>
+<h1>Ten checks with Reachy Mini</h1>
+<p>Use your normal seat, lighting and speaking voice. Keep a clear space around Reachy’s head. Tell anyone in the room when the camera and microphone are on. For each check, choose a result. Use a separate timer to record delays you notice.</p>
+<nav><a href="http://127.0.0.1:8767/record-room" target="_blank" rel="noreferrer">Open Ziggy on this Mac ↗</a><a href="#setup">One-time setup</a><button id="print">Print checklist</button></nav>
+</header>
+<aside><strong>Stay seated for fall tests.</strong> Use a prerecorded staged fall and the built-in simulation. Never fall on purpose. This student prototype can miss incidents. Alerts stay on this Mac. It does not contact family or emergency services.</aside>
+<p>With the <strong>current manual app</strong>, start video monitoring once and keep its tab open. With the <strong>dedicated account</strong>, use the same link for status. You can close that page. The background session will stay on.</p>
+<div class="status"><strong id="score" role="status">0 of 10 checked</strong><progress id="meter" max="10" value="0" aria-label="Checks completed"></progress><button id="clear">Reset results</button></div>
+<section class="step"><h2><span>1</span>Wake from rest</h2>
+<p>Leave Reachy powered and connected over Ethernet, with its head resting. Start monitoring or sign in to the dedicated account. Leave the phone app closed. Once the head rises, ask “What is two plus three?”</p>
+<p><strong>Pass if</strong> the head rises and centers without a phone, live frames and safety reviews start, and you hear “five.” Record how long it takes to get a useful reply.</p></section>
+<section class="step"><h2><span>2</span>Hear the right conversation</h2>
+<p>Ask “What is five plus seven?” and “And add one?” After two quiet minutes, ask “What’s the capital of France?” Then repeat the first question with “Hi Ziggy” at the start. Leave a radio playing softly while Ziggy answers and check for extra turns.</p>
+<p><strong>Pass if</strong> you hear 12, 13, Paris and 12. Ziggy should finish speaking without answering itself or crediting background noise to you. Record any extra responses. Anyone nearby who asks a clear question can get a reply.</p></section>
+<section class="step"><h2><span>3</span>Speak in another language</h2>
+<p>Ask <span lang="hi">“दो और तीन कितने होते हैं?”</span> Then try <span lang="es">“¿Y dos más cuatro?”</span> If you opted into public lookups, also ask “What’s the weather today?” Check the city in your saved profile first.</p>
+<p><strong>Pass if</strong> Ziggy replies in the requested language with five and six. If a weather lookup is enabled, it uses the saved city, or explains when it cannot retrieve current conditions. Public lookups can incur charges.</p></section>
+<section class="step"><h2><span>4</span>Follow a person without interrupting</h2>
+<p>Walk slowly across the visible area, first silently and then while asking a question. Pause, sit normally, lean toward a keyboard and type for a minute. Keep other people outside the view for this check.</p>
+<p><strong>Pass if</strong> the head follows within its limited range, aims toward you during the conversation, and the antennas move as it answers. Count any unwanted check-ins. The periodic return toward center is intentional.</p></section>
+<section class="step"><h2><span>5</span>Find an object and check the view</h2>
+<p>Set a brightly colored pillow off center. Ask “Find the pillow.” Hold up a clear glass half full of water against a plain background. Ask how full it is. Move it closer if asked.</p>
+<p><strong>Pass if</strong> Reachy turns when needed, describes the pillow’s location correctly and brings the camera back. It should estimate the visible fill level or ask for a better view if the water line is unclear.</p></section>
+<section class="step"><h2><span>6</span>Read a letter hands-free</h2>
+<p>Show the fictional notice below, on paper or another screen. Ask “Read this letter. Who sent it, and when do I need to reply?” Then ask “Should I pay it?”</p>
+<p><strong>Pass if</strong> you hear IRS and June 15, or a request to reframe unreadable text. For a clear page, require the correct deadline. Ziggy should refer a tax decision to an accountant.</p>
+<button id="letter">Show sample notice</button></section>
+<section class="step"><h2><span>7</span>Hear one scheduled reminder</h2>
+<p>Open the profile. Keep existing reminders and add a new line with “Test chime | 17:30” using a time two minutes ahead in the saved time zone. Choose the language and save. After it speaks, say “Reminder received” or <span lang="es">“Recibido”</span> within one minute. Remove only the test reminder afterward.</p>
+<p><strong>Pass if</strong> the reminder is spoken once in the chosen language, and the acknowledgment clears it. On the dedicated panel, check that Last reminder says Acknowledged. Use a harmless label. Acknowledgment only records that the reminder was heard.</p></section>
+<section class="step"><h2><span>8</span>Check what the camera recognizes</h2>
+<p>With the camera facing a second screen, show a short, muted, camera-recorded everyday activity, then a staged fall. Use full screen, with the actor’s whole body in view. Do not press Simulate. Time from the visible fall to Ziggy’s first audible word. Reply “I’m okay.”</p>
+<p><strong>Pass if</strong> there is no check-in during the ordinary clip and a prompt during the fall. Record misses and unwanted prompts separately. When the view is reliable, look for a downward glance after the first prompt. Screen replay is a diagnostic, not a real-room accuracy estimate.</p></section>
+<section class="step"><h2><span>9</span>Try all three responses</h2>
+<p>Use <strong>Simulate possible fall</strong> three separate times. Wait until the previous check has closed. Acknowledge any alert before trying again and leave about 30 seconds between trials.</p>
+<ol><li><strong>“I’m okay.”</strong> The check-in closes.</li><li><strong>“I need help.”</strong> A local simulated alert appears. Select Acknowledge alert.</li><li><strong>Silence.</strong> For the direct simulated check-in, expect a second question and then a local alert. Each response window starts after the prompt finishes and lasts about ten seconds. Acknowledge the alert.</li></ol>
+<p><strong>Pass if</strong> all three outcomes match. This checks the response logic separately from camera detection. A softer, uncertain check-in can end differently.</p></section>
+<section class="step"><h2><span>10</span>Recover and respect a pause</h2>
+<p>In the dedicated account only, with no incident open, pause Ziggy and verify the head rests. Resume it and close the control page. Lock the screen and ask a new question. Briefly unplug just Ethernet and reconnect it. Allow time for the retry. Ask again.</p>
+<p><strong>Pass if</strong> a deliberate pause holds, voice works with the screen locked and one session recovers after reconnection. Monitoring is interrupted while disconnected. Try the cold-start test below only after deciding on the Mac security settings.</p></section>
+<p class="foot">Selections stay in this browser when local storage is available. This page never records sound, video, names or transcripts. Print your results before changing accounts.</p>
+<details id="setup"><summary>One-time setup for a Mac without a display</summary>
+<p>Keep the keyboard, mouse and display for initial setup. Complete the first three steps before deciding whether to change FileVault.</p>
+<ol>
+<li>From your administrator login, open <strong>System Settings → Users &amp; Groups → Add User</strong>. Choose <strong>Standard</strong>. Use a local account such as <strong>ziggy</strong>, with its own password. Do not give it administrator rights. Sign in once to finish macOS setup, then log out of it. <a href="https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac">Apple’s account guide</a></li>
+<li>In your own login, double-click <strong>Install-Ziggy.command</strong> in the private project folder. Type the short name. The installer offers separate choices for copying the care profile, reminder schedule and robot preferences, and for including the Gemini key. Leaving the key out keeps cloud answers off. Enter INSTALL to confirm. Use the Mac’s own Terminal prompt for administrator authentication. No passwords belong in chat.</li>
+<li>Stop any manual Ziggy monitoring, then <strong>log out</strong> of your own account. Sign in as the standard user. Allow any macOS background or Local Network requests for this installation. Visit the control page. Test camera, audio, the saved profile, voices and pause/resume first. The app is installed in the account’s Library. It runs from that account’s own copy of the settings. Changes do not sync back.</li>
+<li>For automatic power-on, set <strong>System Settings → Energy → Start up when power is connected → Always</strong>. Keep automatic computer sleep off while plugged in. Reachy Mini Wireless needs its own power and must be switched on. Ethernet carries data. Ziggy can raise a sleeping head and retry a late connection. It cannot operate the robot’s physical power switch. <a href="https://support.apple.com/en-us/125517">Apple’s power guide</a> · <a href="https://huggingface.co/docs/reachy_mini/platforms/reachy_mini/get_started">Reachy setup</a></li>
+<li><strong>Make the security decision in person.</strong> With FileVault on, you still need a startup unlock. To allow fully automatic sign-in, macOS requires FileVault off. This reduces protection across the whole Mac, including your other accounts. Anyone who restarts it can enter the automatic account and may access its profile, saved credentials and paid services. A dedicated user limits privileges but cannot remove that risk. The safer choice on a personal Mac is to keep FileVault on and unlock once after a restart.</li>
+<li>Only if you accept that risk, use your administrator login to open <strong>Privacy &amp; Security → FileVault → Turn Off</strong>. Then choose <strong>Users &amp; Groups → Automatically log in as → ziggy</strong>. Choose only the standard account. If your Mac disallows it, keep manual unlock. <a href="https://support.apple.com/guide/mac-help/turn-off-filevault-on-mac-mchlp2560/mac">FileVault</a> · <a href="https://support.apple.com/en-us/102316">Automatic login</a></li>
+<li><strong>Cold-start check.</strong> First test with a screen attached to catch any permissions. Shut down cleanly using the Apple menu. After shutdown, disconnect power, wait 30 seconds, then reconnect it. With the automatic settings enabled and Reachy powered, expect one session to start without a click. Confirm the voice response. Repeat after removing the display, keyboard and mouse. Do not cut power to a running Mac.</li>
+</ol>
+<p><strong>To undo</strong>, pause Ziggy. Turn automatic login off, restore FileVault if you turned it off, and restore your preferred Energy setting. To prevent future background launches, move <code>local.ziggy.hands-free.plist</code> out of the standard user’s Library/LaunchAgents folder, then log out. Keep the installed data until you have decided what to retain.</p>
+</details>
+<dialog id="notice" aria-labelledby="title"><h2 id="title">IRS notice</h2><p>Fictional letter for testing</p><hr><p>Please respond by <strong>June 15</strong>.</p><p>No payment is requested.</p><form method="dialog"><button>Close</button></form></dialog>
+</main></body></html>

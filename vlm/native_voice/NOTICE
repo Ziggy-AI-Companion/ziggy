@@ -1,0 +1,14 @@
+The following upstream Python modules were adapted for Native Ziggy under
+Apache License 2.0, included here in LICENSE.
+
+Pollen Robotics · reachy_mini_conversation_app
+https://github.com/pollen-robotics/reachy_mini_conversation_app/tree/2679150eefca398121e6d8685977dd139aee73b0
+src/reachy_mini_conversation_app/audio/local_vad.py
+Changes: replace automatic model downloads with a verified local-only loader.
+
+Hugging Face · speech-to-speech
+https://github.com/huggingface/speech-to-speech/tree/b64b1f20639fe166929abad09bd8eaf644f1604d
+src/speech_to_speech/VAD/{speech_buffer,vad_iterator}.py
+Changes: NumPy in place of Torch, package-local import. The iterator is based on Silero VAD.
+Silero VAD weights are not distributed. If explicitly requested, the installer
+saves the upstream MIT license beside the model.

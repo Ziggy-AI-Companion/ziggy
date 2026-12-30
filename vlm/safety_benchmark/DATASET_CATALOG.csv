@@ -1,0 +1,19 @@
+name,scope,source,status,notes
+URFD,falls and daily activities,https://fenix.ur.edu.pl/~mkepski/ds/uf.html,50 expanded candidates verified,70 official cam0 videos; 20 pilot clips excluded from expanded candidates; same dataset subjects are not a new-subject validation
+FIRESENSE,fire and smoke video,https://zenodo.org/records/836749,9 expanded candidates verified,Original archives downloaded; pilot clips excluded; decoding exclusions recorded
+OmniFall,staged synthetic and real falls,https://huggingface.co/datasets/simplexsigil2/omnifall,800 expanded candidates verified,Pinned revision 83572a37b9e3081df8c06a56874b1d1f2a19386c; 800 requested unique synthetic videos; original staged sources require separate access; synthetic scored separately
+UP-Fall,falls and daily activities,https://pmc.ncbi.nlm.nih.gov/articles/PMC6539235/,catalogued not downloaded,Select RGB only; overlap with OmniFall
+EDF OCCU,occluded falls,https://zenodo.org/records/15494102,catalogued not downloaded,Occlusion and confusing daily activities; check source overlap
+D-Fire,fire smoke and negatives,https://github.com/gaia-solutions-on-demand/DFireDataset,853 expanded candidates verified,Author-linked Kaggle release; select test partition only; PublicDataset images excluded; exact and near-image dedup; residual same-scene correlation remains
+FASDD,flame and smoke,https://github.com/openrsgis/FASDD,catalogued not downloaded,Prefer ground-camera subset; check overlap and licensing
+MIVIA Fire,fire videos and difficult negatives,https://mivia.unisa.it/datasets/video-analysis-datasets/fire-detection-dataset/,download page timeout,No access workaround attempted
+ONFIRE 2023,fire onset,https://mivia.unisa.it/onfire2023/index.html,catalogued not downloaded,Composite dataset; deduplicate source videos
+UCF-Crime,aggression arson and anomalies,https://www.crcv.ucf.edu/projects/real-world/,source fetch failed,Certificate failure locally and gateway error in browser fetch; access and labels pending
+XD-Violence,aggression and other anomalies,https://roc-ng.github.io/XD-Violence/,catalogued not downloaded,Weak labels; selected source links disabled; video-only evaluation first
+Violent-Flows,crowd violence,https://www.openu.ac.il/home/hassner/data/violentflows/,registration required,Official source requires a form and FTP credentials; no registration or contact submitted
+Hockey Movies Fight,fighting,https://visilab.etsii.uclm.es/?page_id=1397,catalogued not downloaded,Supplemental domain-shift tests
+RWF-2000,violence,https://github.com/mchengny/RWF2000-Video-Database-for-Violence-Detection,restricted,Official publisher withholds videos for privacy; no mirror used
+Avian spark detector,sparks,https://universe.roboflow.com/avian-ag-sd77w/spark-detector,access blocked,Official landing page returned HTTP 403 during current audit; no sparks evaluation claimed
+RLVS,violence and nonviolence,https://www.kaggle.com/datasets/mohamedmustafa/real-life-violence-situations-dataset,license clarification needed,Kaggle API reports Data files copyright Original Authors; public papers report a different license; excluded pending verification
+GMDCSA24,staged falls and daily activities,https://zenodo.org/records/12921216,160 expanded candidates verified,Original v2.0 archive; expected MD5 verified before use; 160 clips; source CC BY 4.0
+Bus Violence,staged bus violence and nonviolence,https://zenodo.org/records/7044203,800 expanded candidates verified,"800 requested clips; broader violence label includes theft; correlated cameras/events require grouping review; provider description noncommercial, metadata CC BY 4.0"

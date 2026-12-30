@@ -1,0 +1,536 @@
+<main>
+<style>
+:focus-visible{outline:3px solid #9e6400;outline-offset:3px}
+[hidden]{display:none!important}
+#video{width:100%;height:100%;object-fit:contain}
+main a{color:#17593c;font-weight:600}
+header{position:sticky;top:0;z-index:3;gap:18px;padding-block:16px;box-shadow:0 2px 6px #17352d08}
+header .tag{margin-left:auto}
+#putToSleep{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:44px;color:white;background:#243b53;font-size:15px;white-space:nowrap}
+#putToSleep:hover:enabled{background:#142a40}
+#sessionHint:empty,#alert:empty{display:none}
+#sessionHint{margin:10px 0 0}
+.modelLine,.selections{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.modelLine{align-items:flex-end}
+.modelLine div{min-width:0}
+.modelLine .note{font-weight:650;margin-top:4px;color:#203f32}
+.modelLine select,#applyModels{min-height:44px}
+#applyModels{font-size:15px}
+#modelHint{margin:10px 0 0}
+.modelDetails{border-top:1px solid #e1e8e1;margin-top:16px;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.modelDetails a{margin-left:auto}
+.modelLine select{font:inherit;display:block;width:100%;padding:9px;border:1px solid #bed3c5;border-radius:8px;color:inherit;background:#fcfdfa}
+.modelLine div{flex:1 1 235px}.modelLine .note{display:block;margin-bottom:6px}
+section{min-width:0}.note{color:#4e6458;font-size:14px}
+.step{color:#42644e;font-size:12px;letter-spacing:1px;font-weight:700;margin-bottom:10px}
+#conversation{min-height:88px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-size:16px;font-weight:650}
+input:not([type=checkbox]){min-width:0;max-width:100%;border:1px solid #ccd6cd;border-radius:8px;background:#fcfdfa;padding:10px;font:inherit;color:inherit}
+#edit label{display:grid;gap:6px;flex:1 1 170px}.selections{margin:12px 0}
+#settings input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#226646}
+#alert{color:#8c3128;margin-bottom:12px}
+#stillPanel{margin:12px 0;padding:12px;border:1px solid #ccd6cd;border-radius:12px}
+#stillPanel summary{cursor:pointer;font-weight:600}
+#pagePhoto{display:block;max-width:100%;max-height:65vh;margin:10px auto 0;object-fit:contain}
+#pagePhoto[hidden]{display:none}
+#safety{border-top:1px solid #dce2d9;padding-top:15px}
+@media(max-width:780px){header,main{padding:16px}header{gap:9px;flex-wrap:wrap}.grid{grid-template-columns:1fr;gap:0}.card{padding:16px}.modelLine{gap:10px}.tag,.eyebrow{display:none}h1{font-size:22px}.modelDetails a{margin-left:0}}
+@media(max-width:600px){.modelLine div,#applyModels{flex-basis:100%}.modelDetails{display:grid}#putToSleep{font-size:14px;padding:9px 12px;gap:6px}}
+@media(max-height:450px),(max-width:350px){header{position:static}}
+#reminders .selections{padding:16px 0;border-top:1px solid #dde7df;align-items:flex-end;gap:12px}
+#reminders label{min-width:0;flex:1 1 132px}
+#reminders label:first-child{flex:2 1 185px}
+#reminders .days{flex-basis:100%;display:flex;gap:14px;flex-wrap:wrap}
+#reminders .days label{display:flex;align-items:center;flex:0 1 auto}
+</style>
+<div id="alert" role="alert"></div>
+<button id="putToSleep" aria-describedby="sessionHint" disabled>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3 9.2 9.2 0 1 0 21 13.2Z"/></svg>
+Put Reachy to sleep</button>
+<section class="card" aria-labelledby="setup">
+<div class="step" id="setup">1 · NATIVE ZIGGY V3 · MODEL SETUP</div>
+<div class="modelLine">
+<div><label for="visionModel" class="note">Video observer</label><select id="visionModel" disabled></select></div>
+<div><label for="chatModel" class="note">Conversation model</label><select id="chatModel" disabled></select></div>
+<div><label for="speechModel" class="note">Speech recognizer</label><select id="speechModel" aria-describedby="speechInfo" disabled></select></div>
+<button id="applyModels" disabled>Apply models</button>
+</div>
+<p class="note" id="speechInfo">Parakeet supports English and Spanish. Choose Whisper Auto to switch languages or Whisper Hindi for Hindi conversations. Short Hindi replies may need repeating. Speech stays on this Mac.</p>
+<p class="note" id="modelHint" role="status">Loading local models…</p>
+<button id="retrySettings" class="secondary" hidden>Retry loading models</button>
+<p class="note" id="sessionHint" role="status"></p>
+<div class="modelDetails note">
+<span>Personality &nbsp; <strong id="persona">Ziggy · Everyday</strong></span>
+<span>Voices &nbsp; <strong id="voice">Samantha · English, Mónica · Spanish, Lekha · Hindi</strong></span>
+<a href="/">Reachy Talk ↗</a>
+</div>
+</section>
+<div class="grid"><section class="card"><div class="step">2 · VIDEO</div><h2>Video monitoring</h2>
+<div class="controls"><button id="videoToggle" disabled>Connecting…</button>
+<button id="followToggle" disabled>Follow speaker</button></div>
+<label id="horizontalOption" hidden><input type="checkbox" id="horizontalOnly"> Side-to-side only (stop following to change)</label>
+<p id="followStatus" role="status" class="note"></p>
+<p id="monitorStatus" class="note" role="status">Waiting for the local observer…</p>
+<p id="cameraWarning" role="alert" hidden style="padding:10px 12px;background:#fff0d6;color:#693100;border-radius:8px"></p>
+<div class="screen"><img id="video" alt="Live view from Reachy Mini" hidden><div id="empty">Waiting for video</div><small>Reachy Mini · Ethernet · Live preview</small></div>
+<div id="safety">
+<h2>Safety check-ins</h2>
+<p id="safetyStatus" role="status">Connecting…</p>
+<div class="controls"><button id="okay" disabled>I'm okay</button><button class="danger" id="help" disabled>Help needed</button><button class="secondary" id="acknowledge" disabled>Acknowledge test alert</button></div>
+<p class="note">Local test only. Alerts stay on this Mac. No emergency calls are placed.</p>
+<details><summary>Test safety workflow</summary><p class="note">Stay seated. This triggers a spoken check-in without staging a fall.</p><button id="simulate" disabled>Simulate possible fall</button></details>
+</div><h2 style="margin-top:22px">Latest video observation</h2>
+<p id="latestObservation" class="note">Waiting for a review.</p></section>
+<section class="card"><div class="step">3 · AUDIO</div><h2>Conversation</h2>
+<div class="controls"><button id="talk" disabled>Connecting…</button><button class="secondary" id="stopChat" disabled>Stop reply</button></div>
+<p class="note" id="standbyStatus" role="status"></p>
+<button class="secondary" id="wakeVoice" hidden>Resume conversation</button>
+<p id="chatStatus" class="note" role="status">Connecting to the conversation…</p>
+<div class="controls"><button class="secondary" id="letter" disabled>Read a letter</button><button class="secondary" id="daily" disabled>Read reminders</button></div>
+<p class="note" id="readerHint" role="status">Hold the page facing Reachy and select Read a letter. Ziggy sends one full camera frame to the local model and waits for a complete summary. Then ask about any detail. Visual safety checks pause for up to 8 seconds during capture. Try “Look around the room” or “Can you find my white pillow?”</p>
+<details id="stillPanel" hidden>
+<summary>View the photo sent to Gemma</summary>
+<p class="note" id="stillInfo"></p>
+<img hidden id="pagePhoto" alt="Document image selected by Ziggy for this reading">
+</details>
+<div id="conversation" role="log" aria-label="Local conversation" aria-live="polite"></div>
+<form id="ask"><label for="chatInput">Or type a message</label><textarea id="chatInput" maxlength="1000" required placeholder="Ask Ziggy a question…"></textarea><div class="controls"><button id="sendChat" style="margin-top:8px" disabled>Send message</button></div></form>
+<p class="note">Say “Ziggy, go to sleep” to rest the head and pause conversation, video and fall checks. The microphone listens locally for wake and help. Reminders stay on. Say “Ziggy, wake up” to resume. Full sleep disconnects the microphone and requires a dashboard wake.</p>
+<div id="settings"><h2>Optional cloud answers</h2>
+<label><input id="gemini" type="checkbox" disabled> Use Gemini for public weather, events and local recommendations</label>
+<p class="note" id="geminiInfo">Only a public topic, city and date go to the lookup service. Video, audio, conversation history and other profile fields stay local.</p>
+</div></section></div>
+<details id="care" class="card"><summary>Profile, location &amp; reminders</summary>
+<form id="edit"><div class="selections">
+<label>Name<input id="name" maxlength="60"></label><label>City and region<input id="location" maxlength="100"></label>
+<label>Wake up<input type="time" id="wake"></label><label>Bedtime<input type="time" id="sleep"></label>
+</div><div class="selections"><label>Time zone<input id="time_zone" required></label>
+<label>Reminder language<select id="reminder_locale"><option value="en_US">English</option><option value="es_ES">Spanish</option><option value="hi_IN">Hindi</option></select></label></div>
+<h2>Reminders</h2><p class="note">Try “Remind me to call tomorrow at 5 PM” or “Remind me to water the plants every Saturday at 9 AM.” Wait for Ziggy to repeat the schedule, then say yes to save or no to cancel.</p>
+<p class="note">Times use your profile time zone. Reminders run while Ziggy is active or in voice standby. Full sleep stops delivery.</p>
+<p role="status" id="scheduleNote" class="note"></p><button id="refreshSchedule" type="button" hidden>Reload saved profile</button><div id="reminders"></div>
+<button id="add" type="button" class="secondary">Add reminder</button>
+<p class="note">Changes apply to this Mac account. Confirm the times and wording before saving.</p>
+<label><input type="checkbox" id="confirm" required> I checked the schedule and reminder text</label>
+<div class="controls"><button id="save" style="margin-top:10px" disabled>Save profile</button><span id="saved" role="status"></span></div></form>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id)
+document.querySelector('header').append($('putToSleep'))
+let ws, seq=0, muted=true, active=false, incident, enabled=false, src, state='', connected=false
+const calls=new Map()
+const problem=()=>{$('alert').textContent='That action could not be completed. Check the connection and any open safety check-in.'}
+async function control(action,extra={}){
+ const r=await fetch('/native/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),cache:'no-store'})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+function call(method,params={}){
+ return new Promise((resolve,reject)=>{
+  if(!ws||ws.readyState!==1){reject();return}
+  const id=++seq
+  calls.set(id,{resolve,reject})
+  ws.send(JSON.stringify({jsonrpc:'2.0',id,method,params}))
+  setTimeout(()=>{if(calls.delete(id))reject()},4500)
+ })
+}
+function bubble(p){
+ if(!p.final||!p.text||!['assistant','user'].includes(p.role))return
+ const box=$('conversation'),node=document.createElement('div'),label=document.createElement('b')
+ const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<45
+ node.className='bubble '+p.role
+ label.textContent=p.role==='assistant'?'Ziggy':'You'
+ node.append(label,document.createTextNode(p.text))
+ box.append(node)
+ while(box.childElementCount>80)box.firstChild.remove()
+ if(atEnd)box.scrollTop=box.scrollHeight
+}
+let cameraTaskBusy=false
+function updateReader(){
+ $('daily').disabled=!connected||voiceRest
+ $('sendChat').disabled=!connected||voiceRest
+ $('letter').disabled=!connected||active||!enabled||changing||cameraTaskBusy||voiceRest
+}
+function audio(){
+ $('talk').disabled=$('stopChat').disabled=!connected
+ updateReader()
+ $('talk').textContent=muted?'Unmute microphone':'Mute microphone'
+ $('chatStatus').textContent=!connected?'Waiting for the local speech connection…':muted?'Reachy microphone muted':'Reachy microphone on · '+(state||'listening')
+}
+async function soundStatus(){
+ const [mic,status]=await Promise.all([call('conversation.mic'),call('conversation.status')])
+ muted=mic.muted;connected=status.backend_connection_state==='connected'
+ $('persona').textContent=status.personality && !['Ziggy','user_personalities/Ziggy'].includes(status.personality)?status.personality:'Ziggy · Everyday'
+ audio()
+}
+// A tab can outlive the local server. Reopen the current dashboard after
+// a disconnect, without discarding an unfinished message or profile edit.
+let hadSession=false, profileDirty=false, profileRevision='', updatingSchedule=false, voiceRest=false
+async function reconnect(){
+ if(changing)return
+ try{
+  const r=await fetch('/record-room',{cache:'no-store'})
+  if(r.ok&&(hadSession||r.headers.has('X-Ziggy-Sleep'))){
+   if(!profileDirty&&!$('chatInput').value){
+    location.reload()
+    return
+   }
+   $('alert').textContent='Ziggy restarted. Copy any unfinished changes, then reload this page.'
+   currentModels=null
+   controlsReady()
+  }
+ }catch{}
+ connect()
+}
+function connect(){
+ ws=new WebSocket('ws://'+location.host+'/rpc')
+ ws.onopen=async()=>{
+  try{
+   const h=await call('conversation.history')
+   $('conversation').replaceChildren()
+   for(const e of h.events)if(e.method==='conversation.transcript')bubble(e.params)
+   $('conversation').scrollTop=$('conversation').scrollHeight
+   await soundStatus()
+   hadSession=true
+  }catch{problem()}
+ }
+ ws.onmessage=e=>{
+  const m=JSON.parse(e.data),c=calls.get(m.id)
+  if(c){calls.delete(m.id);m.error?c.reject():c.resolve(m.result);return}
+  if(m.method==='conversation.transcript')bubble(m.params)
+  if(m.method==='conversation.turn'){state=m.params.state;audio()}
+ }
+ ws.onclose=()=>{connected=false;audio();setTimeout(reconnect,1800)}
+}
+$('talk').onclick=async()=>{try{muted=(await call('conversation.mic',{muted:!muted})).muted;audio()}catch{problem()}}
+$('stopChat').onclick=()=>call('conversation.interrupt').catch(problem)
+$('letter').onclick=()=>call('native.ask',{text:'Please read this letter.'}).catch(problem)
+$('daily').onclick=()=>call('native.ask',{text:'What are my reminders?'}).catch(problem)
+$('ask').onsubmit=async e=>{
+ e.preventDefault()
+ const text=$('chatInput').value.trim()
+ if(!text)return
+ try{await call('native.ask',{text});$('chatInput').value=''}catch{problem()}
+}
+const defaultReaderHint=$('readerHint').textContent
+let followingEnabled=false
+function renderFollow(f){
+ followingEnabled=!!f?.enabled
+ const onboard=f?.controller==='reachy'
+ $('horizontalOption').hidden=!f||onboard
+ if(onboard)$('horizontalOnly').checked=false
+ $('horizontalOnly').disabled=onboard||!f||f.fault||followingEnabled||changing
+ if(followingEnabled)$('horizontalOnly').checked=!!f.horizontal_only
+ $('followToggle').textContent=followingEnabled?'Stop following':'Follow speaker'
+ $('followToggle').disabled=voiceRest||!f||f.fault||(!followingEnabled&&(!enabled||active||inspecting||changing||muted))
+ if(onboard){
+  const state=f.fault?'Motion stopped. '+f.fault_reason:
+   f.held?(f.searching?'Room search · following paused':'Holding still for the camera'):
+   (voiceRest||inspecting||!enabled||muted||f.paused)?'Following paused':
+   !f.enabled?'Following off':
+   !f.active?'Starting tracker…':
+   f.following?'Following a face':'Looking for a face'
+  $('followStatus').textContent='Reachy onboard · '+state+
+    (active?' · Safety check in progress':f.gestures&&!f.held?' · Speech gestures on':'')+
+    (f.down_guard&&!f.fault?' · Watching for downward dips':'')
+  return
+ }
+ $('followStatus').textContent=!f?'':f.fault?'Motion stopped. '+(f.fault_reason?f.fault_reason+'. ':'')+'Check Reachy’s head position before another session.':
+   (followingEnabled?(active||inspecting||!enabled||muted?'Following paused':f.speaking_hold?'Holding gaze while speaking':f.following?'Following speaker':f.native_camera?'Ready to follow movement':'Ready to follow speech'):
+   'Following off')+(followingEnabled?(f.native_camera?' · Reachy tracker on Mac':' · Preview fallback'):'')+
+   (followingEnabled?(f.horizontal_only?' · Side-to-side only':
+   ' · '+(f.down_travel??f.down)+'° available downward from upright'):'')+' · This session only'
+}
+let pageId=null, pageURL=null, pageTimer=null
+function hidePhoto(){
+ if(pageURL){
+   $('pagePhoto').removeAttribute('src')
+   URL.revokeObjectURL(pageURL)
+   pageURL=null
+ }
+ $('pagePhoto').hidden=true
+}
+function showCapture(photo){
+ if((photo?.id||null)===pageId)return
+ hidePhoto()
+ if(pageTimer)clearTimeout(pageTimer)
+ pageId=photo?.id||null
+ $('stillPanel').open=false
+ $('stillPanel').hidden=!pageId
+ if(!pageId)return
+ $('stillInfo').textContent='Camera '+photo.source.join(' × ')+' · Selected from '+photo.burst+
+   ' frames · Full frame '+photo.size.join(' × ')+'. This private preview expires after 30 seconds.'
+ pageTimer=setTimeout(()=>showCapture(null),30000)
+}
+$('stillPanel').addEventListener('toggle',async ()=>{
+ const id=pageId
+ if(!$('stillPanel').open||!id){hidePhoto();return}
+ try{
+   const res=await fetch('/native/control',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({action:'document_preview',id}),cache:'no-store'})
+   if(res.status!==200)throw Error()
+   const data=await res.blob()
+   if(pageId!==id||!$('stillPanel').open)return
+   hidePhoto()
+   $('pagePhoto').src=pageURL=URL.createObjectURL(data)
+   $('pagePhoto').hidden=false
+ }catch{if(pageId===id)showCapture(null)}
+})
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden)showCapture(null)})
+function render(s){
+ statusReady=true
+ voiceRest=!!s.voice_standby
+ $('wakeVoice').hidden=!voiceRest
+ const phase=s.follow?.rest_phase
+ $('standbyStatus').textContent=voiceRest?(muted?'Voice standby · Microphone muted. Use Resume conversation.':
+   (phase==='resting'?'Head resting. ':phase==='lowering'?'Head lowering. ':'')+'Listening locally for wake and help. Video and fall checks paused.'):
+   (phase==='waking'||phase==='lowering'?'Waking up. Video and fall checks paused.':'')
+ if(s.profile_revision&&profileRevision&&s.profile_revision!==profileRevision)refreshSchedule(false)
+ incident=s.incident||{}
+ active=['checking','alert'].includes(incident.state)
+ enabled=s.enabled
+ showCapture(enabled&&!active&&!document.hidden?s.document_preview:null)
+ const pagePause=enabled&&!active&&s.page_pause_seconds>0
+ inspecting=!!(s.reading||s.searching||pagePause)
+ cameraTaskBusy=!!(s.searching||pagePause||(s.reading&&s.reader_stage!=='retry'))
+ updateReader()
+ let hint=defaultReaderHint
+ if(active)hint='Finish the safety check-in before reading or searching.'
+ else if(!enabled)hint='Resume video monitoring before reading or searching.'
+ else if(s.reading&&s.reader_stage==='captured')hint='Photo captured. You can lower the page. Ziggy is preparing a summary on this Mac.'
+ else if(s.reading&&s.reader_stage==='adjust')hint='Still looking for readable print. Move the top of the page closer to the camera.'
+ else if(s.reading&&s.reader_stage==='retry')hint='No clear photo. Select Read a letter to try again.'
+ else if(pagePause)hint='Looking for text. Hold the page facing Reachy. Visual checks resume automatically.'
+ else if(s.reading)hint='Holding still. Visual checks are on. Keep the page in view until the photo is captured.'
+ else if(s.searching)hint='Looking around the room…'
+ if($('readerHint').textContent!==hint)$('readerHint').textContent=hint
+ controlsReady()
+ $('videoToggle').disabled=active||voiceRest||['lowering','resting','waking'].includes(phase)
+ $('videoToggle').textContent=enabled?'Pause video monitoring':'Resume video monitoring'
+ renderFollow(s.follow)
+ const activity=s.reading?'Head and antennas held still':s.searching?'Looking side to side':'Reachy Mini'
+ const review=s.last_review?' · Reviewed '+new Date(s.last_review*1000).toLocaleTimeString():''
+ const interrupted=enabled&&s.camera?.state==='interrupted'
+ const recovering=enabled&&s.camera?.state==='checking'
+ const warning=interrupted?'Camera interrupted. Ziggy may miss a fall. Reconnecting…':
+   recovering?'Video returned. Waiting for a fresh safety review.':''
+ const alert=$('cameraWarning')
+ alert.hidden=!warning
+ if(alert.textContent!==warning)alert.textContent=warning
+ $('monitorStatus').textContent=pagePause?'Reading · Visual checks resume within '+Math.ceil(s.page_pause_seconds)+' s':
+   enabled?activity+' · '+(warning?'Visual checks interrupted':s.health)+review:'Monitoring paused. Resume to read a page or search the room.'
+ $('safetyStatus').textContent=active?(incident.announcement||'Waiting for your reply'):
+   pagePause?'Visual checks paused for reading.'+(muted?' Microphone muted.':' You can still ask for help.'):
+   enabled?'No open check-in':'Monitoring paused'
+ $('okay').disabled=$('help').disabled=!active
+ $('acknowledge').disabled=incident.state!=='alert'
+ $('simulate').disabled=active||!enabled
+ $('latestObservation').textContent=enabled?warning||s.last_assessment?.evidence||'Waiting for a review.':'Paused'
+ if(interrupted)clearFrame('Waiting for fresh video')
+ if(!enabled)clearFrame('Monitoring paused')
+}
+async function refresh(){
+ try{render(await control('status'))}
+ catch{
+  statusReady=false;controlsReady()
+  enabled=false;showCapture(null);clearFrame('Preview offline')
+  for(const id of ['okay','help','simulate','acknowledge','videoToggle'])$(id).disabled=true
+  $('followToggle').disabled=!followingEnabled
+  $('monitorStatus').textContent='Waiting for the observer…';$('safetyStatus').textContent='Check-in status unavailable'
+ }
+ setTimeout(refresh,1250)
+}
+function clearFrame(message){
+ $('video').hidden=true;$('empty').hidden=false;$('empty').textContent=message
+ if(src){URL.revokeObjectURL(src);src=null;$('video').removeAttribute('src')}
+}
+async function preview(){
+ if(!document.hidden&&enabled){
+  try{
+   const r=await fetch('/native/preview',{cache:'no-store'})
+   if(r.status!==200||!enabled)throw Error()
+   const next=URL.createObjectURL(await r.blob())
+   if(src)URL.revokeObjectURL(src)
+   $('video').src=src=next;$('video').hidden=false;$('empty').hidden=true
+  }catch{clearFrame('Waiting for video')}
+ }
+ setTimeout(preview,500)
+}
+$('followToggle').onclick=async()=>{
+ $('followToggle').disabled=true
+ try{renderFollow(await control('follow',{enabled:!followingEnabled,horizontal_only:$('horizontalOnly').checked}))}
+ catch{problem()}
+}
+for(const id of ['okay','help','acknowledge','simulate','videoToggle'])$(id).onclick=async()=>{
+ $(id).disabled=true
+ try{
+  render(await control(id==='videoToggle'?'monitor':id,{incident_id:incident.id,enabled:!enabled}))
+  $('alert').textContent=''
+ }catch{problem()}
+}
+function addReminder(r={}){
+ const row=document.createElement('div');row.className='selections'
+ function field(title,type,value){
+  const holder=document.createElement('label'),caption=document.createElement('span')
+  const input=document.createElement(type==='select'?'select':'input')
+  caption.textContent=title
+  if(type!=='select'){input.type=type;input.value=value??''}
+  holder.append(caption,input);row.append(holder)
+  return input
+ }
+ const label=field('Reminder','text',r.label),at=field('Time','time',r.at)
+ label.maxLength=100;at.required=label.required=true
+ const repeat=field('Repeat','select')
+ for(const [key,caption] of Object.entries({daily:'Daily',once:'Once',weekly:'Weekly',monthly:'Monthly',yearly:'Yearly',interval:'Interval'})){
+  repeat.append(new Option(caption,key))
+ }
+ repeat.value=r.repeat||'daily'
+ const date=field('Date','date',r.on)
+ const interval=field('Every (minutes)','number',r.every_minutes)
+ interval.min='1';interval.max='525600';interval.step='1'
+ const days=document.createElement('div')
+ days.className='days';days.setAttribute('role','group');days.setAttribute('aria-label','Days of the week')
+ const week=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((name,i)=>{
+  const box=document.createElement('input'),holder=document.createElement('label')
+  box.type='checkbox';box.checked=!!r.days?.includes(i)
+  holder.append(box,name);days.append(holder)
+  return box
+ })
+ function update(){
+  const weekly=repeat.value==='weekly'
+  days.hidden=!weekly
+  week[0].required=weekly&&!week.some(box=>box.checked)
+  interval.parentElement.hidden=repeat.value!=='interval'
+  interval.disabled=interval.parentElement.hidden
+  interval.required=!interval.disabled
+  date.required=!weekly&&repeat.value!=='daily'
+  date.parentElement.firstChild.textContent=repeat.value==='once'?'Date':date.required?'First day':'Start date (optional)'
+ }
+ repeat.onchange=days.onchange=update
+ row.reminder=()=>{
+  const item={label:label.value,at:at.value}
+  if(repeat.value!=='daily')item.repeat=repeat.value
+  if(date.value)item.on=date.value
+  if(repeat.value==='weekly')item.days=week.flatMap((b,i)=>b.checked?[i]:[])
+  if(repeat.value==='interval')item.every_minutes=Number(interval.value)
+  return item
+ }
+ const del=document.createElement('button')
+ del.type='button';del.className='secondary';del.textContent='Remove';del.onclick=()=>{row.remove();profileDirty=true;$('confirm').checked=false}
+ row.append(del,days);update();$('reminders').append(row)
+}
+const fields=['name','location','wake','sleep','time_zone','reminder_locale']
+let currentModels=null, changing=false, inspecting=false, statusReady=false
+function controlsReady(){
+ updateReader()
+ const reason=changing?'':!statusReady?'Waiting for the safety monitor…':
+   active?'Finish the safety check-in before switching models or putting Reachy to sleep.':
+   inspecting?'Model changes and sleep will be available after the camera task.':''
+ if($('sessionHint').textContent!==reason)$('sessionHint').textContent=reason
+ // Sleep only needs a responsive safety controller, even if the model list failed.
+ $('putToSleep').disabled=changing||!!reason
+ const busy=$('putToSleep').disabled||!currentModels
+ $('visionModel').disabled=$('chatModel').disabled=$('speechModel').disabled=busy
+ $('applyModels').disabled=busy||($('visionModel').value===currentModels?.vision&&$('chatModel').value===currentModels?.conversation&&$('speechModel').value===currentModels?.recognizer)
+}
+$('visionModel').onchange=$('chatModel').onchange=$('speechModel').onchange=controlsReady
+async function changeSession(action){
+ const sleep=action==='sleep'
+ const message=sleep?'Put Reachy to sleep? Its head will lower. The microphone, camera, safety checks and reminders will stop until you wake it here.':'Restart Ziggy with the selected models? Monitoring and conversation will pause briefly.'
+ if(!confirm(message+(profileDirty||$('chatInput').value?' Unsaved edits will be lost.':'')))return
+ changing=true;controlsReady()
+ const hint=$('modelHint')
+ const models={vision:$('visionModel').value,conversation:$('chatModel').value,recognizer:$('speechModel').value}
+ try{await control(action,sleep?{}:{models})}
+ catch{changing=false;controlsReady();hint.textContent='Finish any check-in or camera task and try again.';return}
+ if(!sleep)sessionStorage.setItem('modelRequest',JSON.stringify(models))
+ hint.textContent=sleep?'Lowering the head and disconnecting…':'Loading models. The dashboard will reopen when ready.'
+ let offline=false
+ for(let attempt=0;attempt<200;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1200))
+   try{
+     const r=await fetch('/record-room',{cache:'no-store'})
+     if(r.headers.has('X-Ziggy-Sleep')||(r.ok&&(offline||attempt>8))){location.reload();return}
+   }catch{offline=true}
+ }
+ hint.textContent='Reconnection is taking longer than expected. Check Reachy and reload this page.'
+}
+$('applyModels').onclick=()=>changeSession('apply_models')
+$('putToSleep').onclick=()=>changeSession('sleep')
+async function settings(){
+ $('retrySettings').hidden=true
+ let s
+ try{
+  s=await control('settings')
+  if(!s.models||!s.choices?.vision||!s.choices?.conversation||!s.choices?.recognizer)throw Error()
+ }catch{
+  $('modelHint').textContent='Could not load the installed models. Retry when Ziggy is connected.'
+  $('retrySettings').hidden=false
+  return
+ }
+ currentModels=s.models
+ for(const [role,select] of [['vision',$('visionModel')],['conversation',$('chatModel')],['recognizer',$('speechModel')]]){
+   select.replaceChildren(...Object.entries(s.choices[role]).map(([id,name])=>new Option(name,id,false,id===s.models[role])))
+ }
+ const request=sessionStorage.getItem('modelRequest')
+ sessionStorage.removeItem('modelRequest')
+ $('modelHint').textContent=request&&request!==JSON.stringify(s.models)?'That selection could not start. The active models are shown above.':'Choose an installed model for each role. Applying changes restarts Ziggy and saves your choices on this Mac.'
+ controlsReady()
+ fillProfile(s)
+ $('gemini').checked=s.gemini
+ $('save').disabled=$('gemini').disabled=false
+}
+function fillProfile(s){
+ profileRevision=s.profile_revision
+ for(const k of fields)$(k).value=s.profile[k]||''
+ $('reminders').replaceChildren()
+ s.profile.reminders.forEach(addReminder)
+ $('confirm').checked=false
+ $('refreshSchedule').hidden=true
+ profileDirty=false
+}
+function showConflict(){
+ $('scheduleNote').textContent='The saved profile changed while you were editing. Reload it to see the new schedule before saving.'
+ $('refreshSchedule').hidden=false
+ $('save').disabled=true
+}
+async function refreshSchedule(force){
+ if(updatingSchedule)return
+ if(profileDirty&&!force){showConflict();return}
+ if(profileDirty&&!confirm('Discard your unsaved edits and reload the saved profile?'))return
+ updatingSchedule=true
+ try{
+  const s=await control('settings')
+  if(profileDirty&&!force){showConflict();return}
+  fillProfile(s)
+  $('save').disabled=false
+  $('scheduleNote').textContent='Showing the latest saved schedule.'
+ }catch{problem()}finally{updatingSchedule=false}
+}
+$('wakeVoice').onclick=()=>control('wake_voice').then(refresh).catch(problem)
+$('refreshSchedule').onclick=()=>refreshSchedule(true)
+$('retrySettings').onclick=settings
+$('add').onclick=()=>{addReminder();profileDirty=true;$('confirm').checked=false}
+$('edit').oninput=e=>{profileDirty=true;if(e.target!==$('confirm'))$('confirm').checked=false;$('saved').textContent=''}
+$('edit').onsubmit=async e=>{
+ e.preventDefault()
+ const p=Object.fromEntries(fields.map(k=>[k,$(k).value]))
+ p.reminders=Array.from($('reminders').children,r=>r.reminder())
+ try{
+  const saved=await control('profile',{profile:p,confirmed:$('confirm').checked,profile_revision:profileRevision})
+  profileRevision=saved.profile_revision
+  $('scheduleNote').textContent=''
+  profileDirty=false;$('saved').textContent='Saved';$('confirm').checked=false
+ }catch{$('saved').textContent='Check the profile fields and any open safety check-in.'}
+}
+$('gemini').onchange=async e=>{
+ const b=e.target;b.disabled=true
+ try{b.checked=(await control('gemini',{enabled:b.checked})).gemini}
+ catch{b.checked=!b.checked;$('alert').textContent='Check the authorized Gemini settings for this Mac account.'}
+ b.disabled=false
+}
+connect();settings().catch(problem);refresh();preview()
+setInterval(()=>{if(ws.readyState===1)soundStatus().catch(()=>{connected=false;audio()})},3000)
+</script></body></html>

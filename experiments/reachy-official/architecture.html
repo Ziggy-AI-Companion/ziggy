@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native Ziggy | Application services and message flow</title>
+<style>
+:root{--ink:#152c42;--sub:#41596b;--line:#d3dfe3;--blue:#2354a7;--sea:#076b60;--clay:#a23f28;--iris:#6b469c;--ice:#f2f7fa}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:#eaf0f3;color:var(--ink);font:16px/1.38 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+nav{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;background:#102c40;color:white;padding:15px;position:sticky;top:0;z-index:3}
+nav a{color:#eef8ff;padding:6px 0;text-decoration-thickness:1px;text-underline-offset:4px}
+nav a:hover{color:#b1fce2}
+section{max-width:1200px;margin:24px auto;padding:36px 46px;background:white;border-radius:14px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,.id,.label{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--sea)}
+.id{color:var(--sub)}
+footer{color:var(--sub);border-top:1px solid var(--line);margin-top:21px;padding-top:13px;font-weight:500;font-size:11px}
+h1,h2,h3,p,ol{margin:0}
+h1,h2{font-size:32px;line-height:1.15;letter-spacing:-1px;font-weight:690;margin:10px 0 8px}
+h3{font-size:19px;line-height:1.25;letter-spacing:-.35px}
+.sub{font-size:16px;color:var(--sub);margin-bottom:20px}
+code{font:500 12px/1.45 ui-monospace,Menlo,monospace;color:var(--sub);overflow-wrap:anywhere}
+.pair,.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box{padding:14px 17px;border:1px solid var(--line);border-radius:10px;background:var(--ice)}
+.box p{margin-top:5px;font-size:14px}
+.box .label{margin-bottom:4px}
+.robot,.web{border-radius:10px;overflow:hidden}
+.robot{background:#e4f5f0;border-color:#b7dcd4}
+.web{background:#f3f5f8}
+.center{border-radius:11px;padding:16px 20px;background:var(--ink);color:white}
+.center .label,.center code{color:#bbecdf}
+.center p{font-size:14px;color:#edf6fa}
+.center .trio{margin-top:10px}
+.center .trio div{border-left:2px solid #6facc1;padding-left:12px}
+.connector{color:var(--sub);font-size:13px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;text-align:center}
+.connector span{color:var(--ink);font-size:24px;line-height:1}
+.a,.b,.c,.d{--tone:var(--blue);--tint:#eff5ff}
+.b{--tone:var(--clay);--tint:#fff3ed}
+.c{--tone:var(--sea);--tint:#edf8f5}
+.d{--tone:var(--iris);--tint:#f6f1fd}
+.worker{border-top:3px solid var(--tone);background:var(--tint)}
+.worker h3,.worker .label,.lane h3,.lane .label,.panel h3{color:var(--tone)}
+.bus{margin:13px 0 0;padding:12px 16px;font-size:14px;border:1px dashed #9fafbc;border-radius:9px}
+.bus b{color:var(--sea)}
+.small{font-size:13px;color:var(--sub)}
+.lane{background:var(--tint);border-top:3px solid var(--tone);padding:19px 21px 18px;border-radius:10px}
+.lane h3{font-size:23px;margin:4px 0 16px}
+.lane ol{padding:0;list-style:none;counter-reset:n}
+.lane li{position:relative;font-size:15px;padding:0 0 14px 41px;counter-increment:n;isolation:isolate}
+.lane li:last-child{padding-bottom:0}
+.lane li:before{content:counter(n);position:absolute;left:0;top:1px;background:var(--tone);color:white;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px;font-weight:650}
+.lane li:not(:last-child):after{content:'';position:absolute;left:12px;top:26px;bottom:-3px;border-left:2px dotted var(--tone);opacity:.38;z-index:-1}
+.lane li b{display:block;margin-bottom:2px;font-size:16px}
+.lane li code{display:block;margin-top:3px}
+.rule{border-top:1px solid color-mix(in srgb,var(--tone) 26%,transparent);margin:16px 0 0;padding:12px 0 0;font-size:14px}
+.rule b{color:var(--tone)}
+.trace{padding:11px 4px;color:var(--sub);font-size:14px;line-height:1.55}
+.trace b{color:var(--ink)}
+.list{margin-top:14px}
+.table{display:grid;grid-template-columns:1fr 1.43fr 2.1fr;border-top:1px solid var(--line);padding:11px 0;gap:20px;font-size:14px}
+.table strong{color:var(--ink)}
+.table>span{color:var(--sub)}
+.head{font-size:13px;font-weight:600;color:var(--sea)}
+.panel{padding:14px 16px;border-radius:9px;background:var(--tint);font-size:14px}
+.panel h3{margin-bottom:5px}
+.limit{font-size:14px;border-left:3px solid var(--clay);background:#fff6ef;padding:11px 15px;margin-top:16px}
+@media screen and (max-width:900px){section{margin:12px;padding:22px}.pair,.trio,.table{grid-template-columns:1fr;gap:12px}.table{gap:4px}.head{display:none}nav{position:static;gap:12px}.row,header,footer{flex-wrap:wrap}h1,h2{font-size:28px}.routes{display:flex;flex-direction:column;gap:10px}.routes .pair{display:contents}.routes .connector{min-height:28px}.routes .box:nth-child(1){order:1}.routes .box:nth-child(2){order:3}.routes .connector:nth-child(1){order:2}.routes .connector:nth-child(2){order:4}.center+.routes .connector:nth-child(1){order:0}.center+.routes .connector:nth-child(2){order:2}html{scroll-padding-top:0}}
+@media print{@page{size:1200px 1090px;margin:0}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}section{margin:0 auto;border-radius:0;break-after:page;min-height:1082px;display:flex;flex-direction:column}footer{margin-top:auto}#map .box{padding:20px}#map .connector{min-height:54px}#map .center{padding:22px}#map .bus{margin-top:22px;padding:16px}#map .trace{padding-top:22px}#runtime .table{padding:15px 0}section:last-of-type{break-after:auto}}
+</style>
+<nav aria-label="Diagram index"><b>Native Ziggy</b><a href="#map">01 Service map</a><a href="#vision">02 Reading &amp; safety</a><a href="#speech">03 Conversation &amp; reminders</a><a href="#runtime">04 Connections &amp; data</a></nav>
+<main>
+<section id="map">
+<header>Native Ziggy · Application architecture <span class="id">01 / 04 &nbsp; Service map</span></header>
+<h1>How Reachy and the Mac Studio work together</h1>
+<p class="sub">Reachy sees, hears, moves and speaks. The Mac runs two local Gemma processes that share its GPU and unified memory.</p>
+<div class="routes"><div class="pair">
+<div class="box robot"><div class="label">Room · Reachy Mini Wireless</div><h3>Robot daemon on the Raspberry Pi</h3><p>Camera frames, microphone audio and joint positions go to the Mac. Speaker audio and motion commands return to the robot.</p></div>
+<div class="box web"><div class="label">Mac · Browser</div><h3>Home dashboard</h3><p>Preview, transcript, microphone, camera, profile, reminders, safety replies, model selection, read button and sleep control.</p></div>
+</div><div class="pair">
+<div class="connector"><span>↕</span> Wired Ethernet · WebRTC media and robot SDK</div>
+<div class="connector"><span>↕</span> localhost · 8768 · HTTP and WebSocket</div></div></div>
+<div class="center">
+<div class="row"><h3>Reachy Mini Conversation App on the Mac</h3><code>client.py · services.py · dashboard.py</code></div>
+<div class="trio"><div><b>Live interaction</b><p>Streams audio, associates speech with a check-in, manages interruptions and plays each reply.</p></div>
+<div><b>Camera and movement</b><p>The Raspberry Pi follows faces and adds speech gestures. The Mac pauses both for a page, then checks head and antenna stability. This trial uses Reachy’s normal range. Keep the subject at eye level.</p></div>
+<div><b>Delivery and controls</b><p>Prioritizes safety prompts over reminders. Sends controls to the observer and status to the browser.</p></div></div>
+</div>
+<div class="routes"><div class="pair">
+<div class="connector"><span>↕</span> Audio · 8765 &nbsp; + &nbsp; private socket for pages and scans</div>
+<div class="connector"><span>↕</span> Private socket · images, replies, incidents and notices</div></div>
+<div class="pair">
+<div class="box worker a"><div class="label">Mac · Conversation process</div><h3>Speech, reading and object search</h3><p><b>Silero VAD → Parakeet → local routing.</b> Gemma interprets the request and identifies what to find.</p><p><b>Gemma 4 12B · 4-bit</b> answers questions, reads a still page or compares room views. Reachy speaks the reply generated on the Mac.</p><p><code>gemma_stream.py · page_reader.py · room_search.py</code></p></div>
+<div class="box worker b"><div class="label">Mac · Observer process</div><h3>Room safety and schedules</h3><p><b>Timed camera samples → Gemma 4 12B · 4-bit.</b> A separate model reviews actions across frames, including during scans. Python tracks incidents, answers and reminders.</p><p><b>Page handoff</b> checks freshness and safety, then returns the full frame unchanged.</p><p><code>observe.py · vlm/app.py · safety.py · rest_continuity.py</code></p></div>
+</div></div>
+<div class="bus"><b>Optional internet path</b> &nbsp; Conversation process → validated weather, events or business lookup → Gemini with Google Search → spoken reply. The reader and safety observer run locally.</div>
+<div class="trace"><b>Startup</b> &nbsp; Launcher → <code>run.py</code> → load speech and conversation → wait for Reachy → start client and observer → connect media → greet. The supervisor checks child processes and the device connection.</div>
+<footer><span>Native Ziggy · Mac Studio · Reachy Mini</span><span>Configuration shown &nbsp; Gemma 4 12B in both roles</span></footer>
+</section>
+<section id="vision">
+<header>Native Ziggy · Workflow diagrams <span class="id">02 / 04 &nbsp; Camera paths</span></header>
+<h2>One camera, two kinds of visual evidence</h2>
+<p class="sub">Reading needs a sharp still. A fall needs a sequence of frames and the history of the last check-in. Each path has its own model process.</p>
+<div class="pair">
+<article class="lane a"><div class="label">Reading · On request</div><h3>“What does this letter say?”</h3>
+<ol>
+<li><b>Choose a new photo or a follow-up</b>A new read starts a camera request. A follow-up such as “When is it due?” goes straight to Gemma with the saved page and leaves visual checks running.<code>home_actions.py → read_requests</code></li>
+<li><b>Check safety and hold the pose</b>An open incident takes priority. Reachy pauses gaze and speech motion, holding the current view and antennas. Confirm three stable comparisons 75 ms apart.<code>onboard.py → hold, wait_for_stillness</code></li>
+<li><b>Select a sharp frame</b>Sample up to five frames before preview resizing. Check the motors again. Keep one full 720p color frame without cropping or rotating it.<code>document_camera.py → observe.py</code></li>
+<li><b>Send the selected photo to Gemma</b>Gemma uses up to 1,120 visual tokens for the entire photo. It summarizes the sender, issue, action and relevant dates in one or two sentences. Ask “Who was it sent to?” for names from the same photo.<code>gemma_stream.py → page_reader.read_page</code></li>
+<li><b>Speak, then release the pose</b>Only a completed summary reaches the voice. Ziggy holds still until playback finishes. A safety check can interrupt the reading.<code>local_voice.py → client → Reachy speaker</code></li>
+</ol>
+<div class="rule"><b>During capture</b> &nbsp; New visual safety samples can pause for up to eight seconds. Capture finishes early when possible. The observer resumes on fresh views even if reading continues. A voiced help request can interrupt when the microphone is on.</div></article>
+<article class="lane b"><div class="label">Safety · While monitoring</div><h3>“Yes, I’m okay.”</h3>
+<ol>
+<li><b>Collect recent views in order</b>The client forwards about two frames per second. The observer holds up to 12, starts a review with at least four and retains the last frame for overlap with the next batch.<code>services.capture → observe.py → safety_review</code></li>
+<li><b>Interpret movement</b>Gemma evaluates posture, loss of support, hazards and continuity. If it echoes only the input record, Ziggy requests one more assessment of the same images. A second failure leaves the review marked as failed.<code>vlm/cosmos_safety.py · vlm/app.py → safety_worker</code></li>
+<li><b>Ask and bind the reply</b>While a check awaits a response, unrelated conversation pauses. The reply and its timing travel independently of camera reads. A direct all-clear resolves the incident. A translation question does not.<code>services.py → observe.py → safety.py</code></li>
+<li><b>Distinguish rest, recovery and new danger</b>Gemma checks for supported movement after an all-clear. Python checks the incident, time and visual continuity. Standing up ends that episode so a later fall can trigger a new check.<code>rest_continuity.py → assess_video</code></li>
+<li><b>Reopen for fresh evidence</b>Getting up and falling again, changed support, a new danger or a help request can trigger another response. If Ziggy loses a reliable view, it may ask again.<code>safety.py → incident → services.announce</code></li>
+</ol>
+<div class="rule"><b>When there is no clear response</b> &nbsp; The check stays open. A repeat prompt and a local test alert are possible. Asking for help can raise the local alert directly. This prototype does not call emergency services.</div></article></div>
+<footer><span>Camera image processing stays on the Mac</span><span>Gemma is selected even though one module retains the name Cosmos</span></footer>
+</section>
+<section id="speech">
+<header>Native Ziggy · Workflow diagrams <span class="id">03 / 04 &nbsp; Speech paths</span></header>
+<h2>How Ziggy answers and starts conversations</h2>
+<p class="sub">Spoken questions and scheduled reminders take different paths. Reachy’s client manages the speaker so a check-in can take priority.</p>
+<div class="pair">
+<article class="lane c"><div class="label">Conversation · User initiated</div><h3>“What’s happening nearby?”</h3>
+<ol>
+<li><b>Detect a speaking turn</b>Reachy sends microphone audio over the wired link. Local Silero voice activity detection marks speech. The client handles interruptions. There is no required wake phrase.<code>Reachy media → LocalStream → /v1/realtime</code></li>
+<li><b>Recognize the words</b>Local Parakeet creates a transcript. The client also forwards relevant final speech to the observer for an active check-in, a spoken reminder or an explicit request for help.<code>speech_to_speech → services.py</code></li>
+<li><b>Decide which service can answer</b>Check direct home actions and public requests first. For an ambiguous turn Gemma can choose chat, reading, events, weather or saved reminders. That choice alone cannot dismiss an incident or write to the profile.<code>HomeActions → PublicQuestions → intent_router.py</code></li>
+<li><b>Use local reasoning or public search</b>Gemma interprets the request. For optional public lookups Python validates the topic, city, date, area and opening hours. The reply needs search sources. Private documents stay on the Mac.<code>local_questions.py → gemini_fallback.py</code></li>
+<li><b>Stream the reply</b>The Mac renders the response with its local voice, using Samantha for English. Reachy plays the audio and adds speech gestures unless a camera hold or safety check is active.<code>local_voice.py → local_speech.swift → Reachy</code></li>
+</ol></article>
+<article class="lane d"><div class="label">Reminders · Requested or scheduled</div><h3>“What are my reminders?”</h3>
+<ol>
+<li><b>Save in the active account</b>The dashboard stores the profile, city, sleep and wake times, and reminder schedule on the Mac. Each account has its own data directory.<code>dashboard.py → care_profile.py → care-profile.json</code></li>
+<li><b>Answer a schedule question</b>The home action reads the saved reminders and returns their times and labels for spoken playback. Gemma does not need to reconstruct a medication schedule from memory.<code>home_actions.py → reminders</code></li>
+<li><b>Alternatively, wait for a due reminder</b>The observer checks the schedule roughly every five seconds while no incident is active. A due item travels to the client with an ID and locale.<code>observe.py → CareStore.due → services.py</code></li>
+<li><b>Wait for a turn to speak</b>The client prioritizes check-ins over scheduled notices. It can defer a reminder during playback or an incident and reports whether delivery succeeded.<code>services.py → announce → Reachy speaker</code></li>
+<li><b>Handle acknowledgment</b>The observer checks a timely spoken reply against the pending reminder. A reminder acknowledgment is separate from an all-clear for an incident.<code>observe.py → CareStore.acknowledge_spoken</code></li>
+</ol></article></div>
+<div class="bus"><b>Speaker following</b> &nbsp; Camera → Raspberry Pi face tracker → gaze and speech gestures → motors. A check-in, letter or scan pauses following. Reachy may follow the nearest face in a group.<code>services.py → onboard.py → Reachy media API</code><br><b>“Find my white pillow”</b> &nbsp; Gemma identifies the item → Reachy turns at camera height → Ziggy collects fresh center, left and right views → Reachy centers and resumes the previous mode → Gemma compares the views and describes a landmark.</div>
+<footer><span>Speech input, speech output and visual inference run locally</span><span>Public lookups are optional</span></footer>
+</section>
+<section id="runtime">
+<header>Native Ziggy · Service reference <span class="id">04 / 04 &nbsp; Runtime and data</span></header>
+<h2>Where messages travel and what stays behind</h2>
+<p class="sub">The browser controls the active session. Closing its tab leaves the services running. Selecting sleep stops the robot session.</p>
+<div class="list" role="table" aria-label="Application interfaces">
+<div class="table head" role="row"><div role="columnheader">Boundary</div><div role="columnheader">Interface</div><div role="columnheader">Purpose</div></div>
+<div class="table" role="row"><strong role="cell">Reachy ↔ Mac</strong><code role="cell">WebRTC · Reachy SDK</code><span role="cell">Wired media and joint commands. An overlapping phone session can make the device unavailable.</span></div>
+<div class="table" role="row"><strong role="cell">Browser ↔ client</strong><code role="cell">127.0.0.1:8768/record-room<br>/rpc · /native/preview<br>/native/control</code><span role="cell">WebSocket for transcript, microphone and typed turns. HTTP for the latest camera preview, monitoring, settings, check-ins, models and sleep.</span></div>
+<div class="table" role="row"><strong role="cell">Client ↔ speech</strong><code role="cell">ws://127.0.0.1:8765/v1/realtime<br>Private socket pair</code><span role="cell">Audio, transcript and response events use the local realtime connection. Home actions use a separate socket with task IDs, cancellation and time limits.</span></div>
+<div class="table" role="row"><strong role="cell">Client ↔ observer</strong><code role="cell">Private socket pair<br>services.py ↔ observe.py</code><span role="cell">Timestamped images, document requests, final replies and dashboard actions go in. The observer returns status, page images, check-ins and reminders.</span></div>
+<div class="table" role="row"><strong role="cell">Mac ↔ internet</strong><code role="cell">Gemini API with Google Search</code><span role="cell">Optional public lookups include location at city level. The tool does not attach microphone audio, documents, camera images, profile records or chat history.</span></div>
+<div class="table" role="row"><strong role="cell">Supervisor ↔ browser</strong><code role="cell">127.0.0.1:8768/wake<br>session_controls.py</code><span role="cell">During sleep only the standby page remains. Wake reloads the selected models and resumes with the previous microphone and monitoring preferences.</span></div>
+</div>
+<div class="trio" style="margin-top:16px">
+<div class="panel c"><h3>Temporary memory</h3>One page photo expires after five minutes or earlier on replacement, explicit clearing or session end. Clearing the photo leaves any spoken text in the transcript.</div>
+<div class="panel a"><h3>Local records</h3>Profile and reminders, incident history, observation text and timings stay on the Mac. A spoken summary can appear in the conversation transcript. Treat these records as private.</div>
+<div class="panel d"><h3>Files to inspect</h3><code>care-profile.json<br>safety-incidents.json<br>visual-history.sqlite3<br>metrics.jsonl<br>.runtime/status.json<br>.runtime/model-choice.json</code></div>
+</div>
+<div class="limit"><b>Operational limits</b> &nbsp; The two processes compete for the same GPU. Reading can miss details, and a hazard visible only during the capture pause can be missed. A blocked camera, lost device connection, disabled monitoring or sleeping session reduces or stops coverage. Alerts in this build are local simulations.</div>
+<footer><span>Implementation &nbsp; experiments/reachy-official and vlm</span><span>Branch &nbsp; nativeziggy</span></footer>
+</section>
+</main></html>

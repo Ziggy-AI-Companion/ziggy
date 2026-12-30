@@ -1,0 +1,28 @@
+{
+  "gemma12": {
+    "repo": "mlx-community/gemma-4-12B-it-4bit",
+    "revision": "73bcf09092aa277861d5a191b989b666f7f32e8f",
+    "local_path": "../experiments/november13-overnight/results/hf/hub/models--mlx-community--gemma-4-12B-it-4bit/snapshots/73bcf09092aa277861d5a191b989b666f7f32e8f"
+  },
+  "live": {
+    "repo": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "revision": "fdcc572e8b05ba9daeaf71be8c9e4267c826ff9b"
+  },
+  "deep": {
+    "repo": "mlx-community/Qwen2.5-VL-32B-Instruct-4bit",
+    "revision": "926bd4bb494a7d0e187f9b81b3924a31227bd1c7"
+  },
+  "quality": {
+    "repo": "mlx-community/Qwen3.5-27B-4bit",
+    "revision": "45797d2985a12c55e6473686e9ea91b95e959553"
+  },
+  "balanced": {
+    "repo": "mlx-community/Qwen3.5-9B-4bit",
+    "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53"
+  },
+  "cosmos": {
+    "repo": "mlx-community/Cosmos-Reason1-7B-4bit",
+    "revision": "9921dabe46e862b71f299cc6948fa78ae8a0261e",
+    "local_path": "safety_benchmark/models/cosmos-reason1-7b"
+  }
+}

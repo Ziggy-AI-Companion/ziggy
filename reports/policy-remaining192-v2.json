@@ -1,0 +1,2936 @@
+{
+  "state": "complete",
+  "updated": "2026-11-13T00:16:55.160998-08:00",
+  "complete": true,
+  "planned": 192,
+  "finalized": 192,
+  "provisional": 0,
+  "scorable_matched": 192,
+  "unscored": 0,
+  "arms": {
+    "baseline": {
+      "n": 192,
+      "confusion": {
+        "TP": 39,
+        "TN": 110,
+        "FN": 18,
+        "FP": 25
+      },
+      "correct": 149,
+      "accuracy": 0.7760416666666666,
+      "fall_recall": 0.6842105263157895,
+      "falls": 57,
+      "nonfalls": 135,
+      "workflow_pass": 144,
+      "unscored": 0,
+      "duplicate_cases": 5
+    },
+    "canary": {
+      "n": 192,
+      "confusion": {
+        "TP": 47,
+        "TN": 125,
+        "FN": 10,
+        "FP": 10
+      },
+      "correct": 172,
+      "accuracy": 0.8958333333333334,
+      "fall_recall": 0.8245614035087719,
+      "falls": 57,
+      "nonfalls": 135,
+      "workflow_pass": 164,
+      "unscored": 0,
+      "duplicate_cases": 10
+    }
+  },
+  "limitations": [
+    "This is a separate 192-file continuation using the latest policy canary; the preceding 838 used a different canary. Do not present the mixed campaign as 1,030 results for one model version.",
+    "The 71-case prior screen is development evidence, not an independent population accuracy estimate.",
+    "Previously successful cases from the completed 838 are not regression-tested in this continuation.",
+    "Clip labels and workflow checks are not independently verified fall-onset accuracy.",
+    "Saved baseline URFD rendering/session differs from current RGB rendering; interpret dataset comparisons accordingly."
+  ],
+  "source_results_sha256": "6a6282f14ffe4511503c2d9cd5639a723a4973b615d2c30d071cd79fccb4b3f0",
+  "per_clip": [
+    {
+      "id": "ofsyn-fall-fall_te_171",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_mi_144",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-fall-25",
+      "baseline": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_el_126",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_119",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sitting-sitting_ch_001",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_116",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_to_077",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_to_116",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_ch_131",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_te_186",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_to_061",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-fall-06",
+      "baseline": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_mi_056",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_131",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_te_113",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_011",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_el_094",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-Fall-01",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_ch_050",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_133",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_te_182",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_mi_059",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_to_192",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_1-Fall-11",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_ch_008",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_094",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-ADL-02",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_ch_191",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-10",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_175",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_161",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_155",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_yo_135",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_mi_187",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_yo_136",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_te_185",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_yo_134",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_to_005",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_yo_167",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_mi_099",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "urfd-adl-06",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_ch_198",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_mi_024",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-fall-08",
+      "baseline": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_el_155",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-Fall-04",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_to_140",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_ch_018",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-01",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_mi_126",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_te_079",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_035",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_mi_143",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_mi_180",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_to_161",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_161",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_el_176",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "urfd-fall-24",
+      "baseline": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-04",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_141",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_008",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_te_172",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_te_095",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_te_105",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_mi_092",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_el_136",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-01",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-Fall-11",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sitting-sitting_el_104",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_ch_031",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-ADL-18",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_el_195",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-20",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_104",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_022",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_mi_032",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_ch_072",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_067",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-adl-20",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_ch_003",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "urfd-adl-29",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_ch_084",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sitting-sitting_te_116",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_mi_030",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_ch_059",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_023",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-10",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-Fall-02",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_te_070",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_1-Fall-01",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_ch_175",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_ch_071",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-other-other_to_132",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_yo_012",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-16",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-Fall-17",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_to_192",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_mi_109",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_yo_045",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_009",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_yo_107",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_to_200",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_055",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_yo_155",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "urfd-adl-33",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "gmd-Subject_1-Fall-04",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-21",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fallen-fallen_to_157",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "FN",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-13",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-fall-fall_el_065",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_091",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-Fall-07",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": true,
+        "classification": "TP",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_mi_135",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_te_012",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_169",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_te_190",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_030",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_mi_107",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_180",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_189",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_te_176",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_ch_034",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_mi_058",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_te_053",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_te_186",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_yo_199",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-05",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_ch_164",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_to_021",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_to_028",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_yo_005",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_el_096",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_to_193",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_to_055",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_mi_181",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_042",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_el_023",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_ch_120",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_1-ADL-02",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_te_116",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_yo_026",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_to_008",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_el_056",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_ch_034",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_ch_179",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-03",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_yo_062",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_1-ADL-11",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_te_093",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-adl-07",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_yo_090",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_to_077",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_to_161",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_ch_090",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sitting-sitting_yo_148",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-12",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_1-ADL-06",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_ch_181",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-adl-13",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-other-other_el_098",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-04",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_ch_184",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-ADL-14",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sitting-sitting_el_033",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_mi_105",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_ch_060",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_yo_046",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-17",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_to_018",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_to_017",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_to_177",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_te_077",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_el_058",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_3-ADL-07",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_yo_065",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_ch_156",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_mi_136",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_to_105",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_4-ADL-19",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "gmd-Subject_2-ADL-11",
+      "baseline": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "GMDCSA24",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_el_104",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-adl-17",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "urfd-adl-01",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_te_192",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-standing-standing_to_182",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-lie_down-lie_down_te_121",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "urfd-adl-19",
+      "baseline": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "URFD",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-stand_up-stand_up_mi_020",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-lying-lying_el_062",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      }
+    },
+    {
+      "id": "ofsyn-sit_down-sit_down_te_083",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "FP",
+        "app_pass": false
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    },
+    {
+      "id": "ofsyn-walking-walking_mi_125",
+      "baseline": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      },
+      "canary": {
+        "source": "OmniFall Synthetic",
+        "positive": false,
+        "classification": "TN",
+        "app_pass": true
+      }
+    }
+  ]
+}

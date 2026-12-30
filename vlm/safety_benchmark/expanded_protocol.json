@@ -1,0 +1,27 @@
+{
+  "version": "expanded-design-1",
+  "status": "design_not_frozen_or_run",
+  "target_unique_examples": 3000,
+  "development_examples": "Separate from 3000 held-out examples; exclude all pilot source videos and related views",
+  "allocation": {
+    "falls_and_normal_activities": 1000,
+    "fire_smoke_and_confounders": 1000,
+    "aggression_and_normal_interactions": 800,
+    "sparks_and_visual_confounders_exploratory": 200
+  },
+  "allocation_note": "Targets subject to verified access, terms, labels and deduplication. Report shortfalls explicitly; never pad with duplicate frames or invent labels. Static images and temporal clips are reported separately.",
+  "negative_target_fraction": 0.5,
+  "models": ["qwen7b", "qwen32b", "cosmos7b"],
+  "pairing": "Identical unique examples and input budgets across models. Score both directions of disagreement, both right, both wrong, abstentions, format errors, runtime errors and missing outputs separately.",
+  "difficulty_slices": ["small_or_distant_event", "partial_occlusion", "low_light", "motion_blur", "multiple_people", "ambiguous_normal_activity", "temporal_order", "unseen_source_domain"],
+  "slice_annotation": "Assign before seeing model outputs. Use only verified metadata or independently inspected annotations; unknown is not easy.",
+  "split_unit": "Original video/event; also subject/scene when available. Group all derived clips, views and crops together. Cross-source exact and perceptual duplicate review required before freezing.",
+  "core_metrics": ["per_hazard_recall_precision_F1_and_paired_accuracy_gain", "false_alarms_per_hour_on_negative_replay", "p50_p95_latency_and_event_onset_delay", "peak_memory_throughput_and_failures", "blinded_evidence_grounding_temporal_reasoning_and_uncertainty"],
+  "statistics": "Report denominators and 95% intervals, bootstrap by original source-video group, not frame. Distinguish pre-specified slices from exploratory findings; no superiority claims from tiny slices or repeated frames.",
+  "replay": {"target_negative_hours": 20, "causal": true, "event_time_ground_truth_required": true, "note": "No future frames. Freeze alarm threshold and cooldown on development data. Distinguish input-video hours from elapsed processing time and report whether inference kept up with real time."},
+  "ablations": ["8 versus 16 ordered frames on a fixed subset", "matched versus higher image resolution on a fixed subset", "7B-only versus 32B-only versus development-tuned 7B-to-32B escalation"],
+  "judging": "Dataset labels are primary. ChatGPT blind qualitative review uses a preselected random sample plus clearly separated disagreement cases. Label all such scores AI-judged, and do not describe them as human validation. Do not use judge output to rewrite held-out ground truth automatically.",
+  "publication": {"deliverables": ["technical report", "per_example_results", "dataset_coverage_and_exclusions", "reproducibility_manifest", "Medium_article_draft"], "claims": "No assumed 32B advantage, no clinical validation claim, no full-dataset claim for subsets. Disclose 4-bit MLX quantization, sampling, hardware, prompts, exclusions and possible pretraining contamination.", "media": "Publish aggregate charts; reproduce source frames only after separate reuse-rights review. Do not publish private home video."},
+  "application_changes": false,
+  "cleanup": "After final deliverables are retained, remind user to review benchmark-only downloads/caches for deletion. No automatic deletion."
+}

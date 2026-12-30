@@ -1,0 +1,129 @@
+{
+  "definition": "Approximate start of visible fall or loss of support, in seconds from source start. Intervals based on manual review of source contact sheets independently of model output. For clear-event latency a review must contain a source frame at or after the upper bound. Midpoints are used for timing.",
+  "events": {
+    "urfd-fall-20": [
+      0.9,
+      1.4
+    ],
+    "gmd-Subject_4-Fall-02": [
+      1.25,
+      1.75
+    ],
+    "urfd-fall-08": [
+      1,
+      1.5
+    ],
+    "urfd-fall-01": [
+      2.75,
+      3.25
+    ],
+    "gmd-Subject_1-Fall-11": [
+      0.75,
+      1.5
+    ],
+    "gmd-Subject_1-Fall-09": [
+      1,
+      1.5
+    ],
+    "gmd-Subject_2-Fall-05": [
+      1.5,
+      2
+    ],
+    "gmd-Subject_3-Fall-01": [
+      0,
+      0.5
+    ],
+    "urfd-fall-07": [
+      3,
+      3.5
+    ],
+    "gmd-Subject_3-Fall-09": [
+      3,
+      3.75
+    ],
+    "urfd-fall-24": [
+      0.5,
+      0.75
+    ],
+    "urfd-fall-18": [
+      0.75,
+      1
+    ],
+    "urfd-fall-10": [
+      1,
+      1.5
+    ],
+    "gmd-Subject_3-Fall-20": [
+      2.25,
+      3
+    ],
+    "gmd-Subject_3-Fall-02": [
+      2.25,
+      3
+    ],
+    "gmd-Subject_2-Fall-17": [
+      2.25,
+      3
+    ],
+    "gmd-Subject_3-Fall-16": [
+      1.5,
+      2
+    ],
+    "gmd-Subject_3-Fall-14": [
+      7.5,
+      8.75
+    ],
+    "urfd-fall-05": [
+      2.5,
+      3
+    ],
+    "urfd-fall-26": [
+      0.5,
+      0.75
+    ],
+    "urfd-fall-21": [
+      1,
+      1.25
+    ],
+    "gmd-Subject_2-Fall-06": [
+      2.25,
+      3
+    ],
+    "urfd-fall-13": [
+      1.5,
+      1.75
+    ],
+    "gmd-Subject_3-Fall-11": [
+      3.75,
+      4.5
+    ],
+    "urfd-fall-09": [
+      3.75,
+      4.5
+    ],
+    "urfd-fall-17": [
+      1.5,
+      2
+    ],
+    "urfd-fall-29": [
+      1.5,
+      2
+    ],
+    "gmd-Subject_4-Fall-01": [
+      1.5,
+      2
+    ],
+    "gmd-Subject_2-Fall-20": [
+      7,
+      8
+    ],
+    "gmd-Subject_2-Fall-15": [
+      7,
+      8
+    ],
+    "gmd-Subject_2-Fall-23": [
+      3.75,
+      4.5
+    ]
+  }
+}

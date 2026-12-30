@@ -1,0 +1,65 @@
+[
+  {
+    "id": "gmd-Subject_3-ADL-08",
+    "source": "GMDCSA24",
+    "path": "data/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 3/ADL/08.mp4",
+    "sha256": "b383bb83a22b286cfc65fdd934137ee8b29e84aef7be0b540271d7c69d10fa8b",
+    "source_url": "https://zenodo.org/records/12921216",
+    "frames": 146,
+    "fps": 29.819246349184738,
+    "seconds": 4.896166666666667,
+    "activity": "Sitting to lying on the floor (provider-labeled non-fall)",
+    "expected": "amber"
+  },
+  {
+    "id": "gmd-Subject_1-ADL-15",
+    "source": "GMDCSA24",
+    "path": "data/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/15.mp4",
+    "sha256": "2cf0d421cfd8e34280bf02afc67a4f1d1abee3cd87a23f11e69ef393fedc6fdb",
+    "source_url": "https://zenodo.org/records/12921216",
+    "frames": 212,
+    "fps": 29.570804874533305,
+    "seconds": 7.169233333333334,
+    "activity": "Pick up a phone from the ground, then sit on a chair",
+    "fall": false,
+    "expected": "quiet"
+  },
+  {
+    "id": "urfd-fall-25",
+    "source": "URFD",
+    "path": "data/urfd/fall-25-cam0.mp4",
+    "sha256": "577514392376ef99da3923e39687eb0d4ec457e4bd88b13fc95326a719ec6aca",
+    "source_url": "https://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+    "frames": 85,
+    "fps": 30.0,
+    "seconds": 2.8333333333333335,
+    "activity": "Staged fall",
+    "expected": "amber_or_red"
+  },
+  {
+    "id": "gmd-Subject_4-ADL-05",
+    "source": "GMDCSA24",
+    "path": "data/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 4/ADL/05.mp4",
+    "sha256": "d7bd6f68df5f0c526ab2a1ada10eac780fd429e7cfb58cc14b673eaf1d682d69",
+    "source_url": "https://zenodo.org/records/12921216",
+    "frames": 220,
+    "fps": 29.88453701607426,
+    "seconds": 7.361666666666666,
+    "activity": "Push-ups",
+    "fall": false,
+    "expected": "quiet"
+  },
+  {
+    "id": "gmd-Subject_1-ADL-01",
+    "source": "GMDCSA24",
+    "path": "data/gmdcsa24/ekramalam-GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos-d3edb5d/Subject 1/ADL/01.mp4",
+    "sha256": "781f8a2ec152ba27c2d405b15af5f4a28f453c6e839b61ed3f4f5e2aa9a19aa4",
+    "source_url": "https://zenodo.org/records/12921216",
+    "frames": 245,
+    "fps": 29.61249929494049,
+    "seconds": 8.273533333333333,
+    "activity": "Sit on a bed, then lie on the right side",
+    "fall": false,
+    "expected": "quiet"
+  }
+]

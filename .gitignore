@@ -1,0 +1,28 @@
+# Local environments, models, datasets and generated evidence
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+models/
+checkpoints/
+logs/
+results/
+nightly-runs/
+background-state/
+vlm/data/
+vlm/safety_benchmark/data/
+vlm/safety_benchmark/models/
+
+# Private user-controlled recordings and timing evidence
+live_observation/recordings/
+live_observation/sessions/
+local-datasets/
+
+# Mac-only runtime for the separate home trial
+.runtime/

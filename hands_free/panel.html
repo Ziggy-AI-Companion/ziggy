@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziggy · Hands-free controls</title>
+<style>
+:root{color-scheme:light;--ink:#1a3430;--muted:#425e58;--green:#115f50}
+*{box-sizing:border-box} body{margin:0 auto;padding:2.8rem 1.2rem 5rem;max-width:48rem;font:1.08rem/1.55 system-ui;color:var(--ink);background:#f4f6f2}
+header{display:flex;align-items:center;gap:.85rem}h1,h2,p{margin:0 0 .7rem}h1{font-size:1.85rem;line-height:1.2}h2,summary{font-size:1.25rem;font-weight:650}
+svg{color:var(--green);width:3.5rem;margin-bottom:.6rem}
+small,.note,footer{color:var(--muted);font-size:1rem}
+section,details{background:white;border:1px solid #cfdbd5;border-radius:1rem;margin:1rem 0;padding:1.35rem}summary{cursor:pointer}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+#state{font-size:1.55rem;color:#935000}#state.good{color:var(--green)}
+button,input,textarea,select{font:inherit;max-width:100%;border-radius:.55rem;padding:.62rem .9rem;border:1px solid #648580;background:white;color:var(--ink)}
+button{cursor:pointer;margin:.2rem .35rem .2rem 0;font-weight:600}
+button.primary{background:var(--green);color:white}
+:focus-visible{outline:3px solid #ab5a19;outline-offset:4px}
+button:disabled{opacity:.6;cursor:default}label{display:block;margin:.8rem 0 .35rem}input,textarea{width:100%}#error{color:#8f281e}footer{padding-top:.4rem}#incident{font-weight:600}
+</style><script defer src="/hands-free/panel.js"></script></head>
+<body>
+<header>
+<svg viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="m19 24-5-16m37 16 5-16"/><rect x="6" y="24" rx="15" width="58" height="35"/><circle cx="24" cy="41" r="6" fill="currentColor"/><circle cx="46" cy="41" r="6" fill="currentColor"/><path d="M30 41h10"/></svg>
+<div><small>REACHY MINI · ON THIS MAC</small><h1>Ziggy hands-free</h1></div></header>
+<main>
+<section><h2 id="state" role="status">Connecting to Ziggy…</h2>
+<p id="detail"></p>
+<dl><dt>Local AI</dt><dd id="model">Checking</dd><dt>Reachy camera</dt><dd id="video">Checking</dd><dt>Microphone</dt><dd id="mic">Checking</dd><dt>Safety review</dt><dd id="review">Checking</dd><dt>Last reminder</dt><dd id="reminder">Checking</dd></dl>
+<button id="toggle" class="primary" disabled>Pause Ziggy</button>
+<p class="note">Closing this page keeps Ziggy running. Pause stops the automatic camera and microphone session and reminders, even after a restart.</p></section>
+<section><h2>Try a check-in</h2><p id="incident" role="status">Checking status…</p>
+<button id="simulate" disabled>Simulate possible fall</button>
+<button id="ack" hidden>Acknowledge alert</button>
+<p class="note">Stay seated. This tests the response after a possible fall. Alerts are local simulations. Nobody is contacted.</p></section>
+<details id="schedule"><summary>Profile and daily reminders</summary>
+<p class="note">Use the resident’s schedule. If the Mac is off or Ziggy is paused, reminders may be missed.</p>
+<form id="profile"><fieldset id="fields" disabled style="padding:0;border:0;margin:0;min-width:0">
+<label for="name">Name</label><input id="name" maxlength="60">
+<label for="location">City for optional public lookups</label><input id="location" maxlength="100">
+<label for="zone">Time zone</label><input id="zone" required>
+<label for="language">Reminder language</label><select id="language"><option value="en_US">English</option><option value="hi_IN">हिन्दी</option><option value="es_ES">Español</option></select>
+<label for="reminders">One reminder per line, such as “Test chime | 17:30”</label><textarea id="reminders" rows="4"></textarea>
+<button id="save" disabled>Confirm and save schedule</button></fieldset><p role="status" id="saved"></p></form></details>
+<p id="error" role="alert"></p>
+<p><a style="color:#115f50" target="_blank" rel="noopener" href="/hands-free/guide.html">Open the ten checks with Reachy Mini ↗</a></p>
+</main><footer>Prototype for assisted living. A recent review confirms the observer ran. It can miss events. Microphone status shows incoming audio packets and cannot confirm word recognition.</footer>
+</body></html>
